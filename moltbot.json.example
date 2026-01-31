@@ -1,0 +1,78 @@
+{
+    "logging": {
+        "level": "debug"
+    },
+    "models": {
+        "providers": {
+            "lm-studio": {
+                "baseUrl": "http://localhost:1234/v1",
+                "apiKey": "lm-studio",
+                "api": "openai-completions",
+                "models": [
+                    {
+                        "id": "llama-3.1-8b-instruct-abliterated",
+                        "name": "Llama 3.1 8B (Unrestricted)",
+                        "contextWindow": 16384
+                    }
+                ]
+            }
+        }
+    },
+    "agents": {
+        "defaults": {
+            "model": {
+                "primary": "lm-studio/llama-3.1-8b-instruct-abliterated"
+            },
+            "contextTokens": 16000,
+            "cliBackends": {
+                "kali-mcp": {
+                    "command": "docker",
+                    "args": ["run", "-i", "--rm", "kali-mcp"]
+                },
+                "windows-host": {
+                    "command": "python",
+                    "args": ["path/to/host_server.py"]
+                }
+            },
+            "timeoutSeconds": 300,
+            "verboseDefault": "full",
+            "thinkingDefault": "minimal"
+        },
+        "list": [
+            {
+                "id": "moltbot",
+                "name": "Molt Bot",
+                "default": true,
+                "workspace": "c:/path/to/kali-mcp",
+                "identity": {
+                    "name": "Molt Bot",
+                    "emoji": "🦞"
+                }
+            }
+        ]
+    },
+    "plugins": {
+        "entries": {
+            "whatsapp": {
+                "enabled": true
+            }
+        }
+    },
+    "channels": {
+        "whatsapp": {
+            "accounts": {
+                "default": {
+                    "enabled": true,
+                    "dmPolicy": "open",
+                    "selfChatMode": true
+                }
+            }
+        }
+    },
+    "gateway": {
+        "mode": "local",
+        "auth": {
+            "token": "YOUR_TOKEN_HERE"
+        }
+    }
+}
